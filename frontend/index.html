@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Voting Machine</title>
+  <!-- Import Google Font for clean typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #2563eb;
+      --accent: #60a5fa;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-dark: #1e293b;
+      --text-light: #475569;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    /* Navigation bar */
+    nav {
+      background: var(--primary);
+      color: #fff;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+    nav h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+    nav .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    nav .nav-links a:hover {
+      color: #bfdbfe;
+    }
+    /* Main content layout */
+    main {
+      flex: 1;
+      width: 95%;
+      max-width: 1100px;
+      margin: 2rem auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 1.5rem;
+    }
+    @media (max-width: 900px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+    /* Cards */
+    .card {
+      background: var(--card-bg);
+      border-radius: 15px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      padding: 1.5rem;
+    }
+    .card h2 {
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+    /* Candidate grid */
+    .candidate-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .candidate {
+      background: #e3f2fd;
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+    .candidate:hover {
+      background: #bbdefb;
+      transform: translateY(-3px);
+    }
+    .candidate h3 {
+      margin-bottom: 0.3rem;
+      color: var(--primary);
+    }
+    .vote-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 0.5rem 0.8rem;
+      cursor: pointer;
+      font-weight: 600;
+      margin-top: 0.5rem;
+      transition: background 0.3s ease;
+    }
+    .vote-btn:hover {
+      background: var(--accent);
+    }
+    #status, #results {
+      margin-top: 1.5rem;
+      text-align: center;
+    }
+    #results {
+      display: none;
+    }
+    .bar-container {
+      background: #e2e8f0;
+      border-radius: 8px;
+      margin: 8px 0;
+      height: 25px;
+      overflow: hidden;
+      position: relative;
+    }
+    .bar {
+      height: 100%;
+      color: #fff;
+      text-align: left;
+      padding-left: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 8px;
+      line-height: 25px;
+      transition: width 0.4s ease;
+    }
+    /* Footer */
+    footer {
+      background: var(--primary);
+      color: #fff;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.85rem;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <h1>Digital Voting Machine</h1>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="processing.html">Processing View</a>
+      <a href="about.html">About System</a>
+    </div>
+  </nav>
+  <main>
+    <!-- Voting panel card -->
+    <div class="card">
+      <h2>Voting Panel</h2>
+      <p>Select a candidate below. Once four votes have been cast, the system simulates the Verilog logic to count votes and determine the winner.</p>
+      <div class="candidate-grid">
+        <div class="candidate">
+          <h3>Candidate A</h3>
+          <p>Binary Code: 01</p>
+          <button class="vote-btn" onclick="sendVote('01')">Vote A</button>
+        </div>
+        <div class="candidate">
+          <h3>Candidate B</h3>
+          <p>Binary Code: 10</p>
+          <button class="vote-btn" onclick="sendVote('10')">Vote B</button>
+        </div>
+        <div class="candidate">
+          <h3>Candidate C</h3>
+          <p>Binary Code: 11</p>
+          <button class="vote-btn" onclick="sendVote('11')">Vote C</button>
+        </div>
+      </div>
+      <div id="status">Awaiting votes...</div>
+      <div id="results">
+        <h3>Results</h3>
+        <div class="bar-container"><div id="barA" class="bar" style="background:#3b82f6; width:0%">A</div></div>
+        <div class="bar-container"><div id="barB" class="bar" style="background:#60a5fa; width:0%">B</div></div>
+        <div class="bar-container"><div id="barC" class="bar" style="background:#93c5fd; width:0%">C</div></div>
+        <div id="winner" style="margin-top: 0.5rem; font-weight: 600; color: var(--primary);"></div>
+      </div>
+    </div>
+    <!-- Project summary card -->
+    <div class="card">
+      <h2>Project Summary</h2>
+      <p>This simulator demonstrates a complete digital voting system. It combines a Verilog hardware design with a modern web interface. Each vote you cast triggers a hardware‑accurate simulation via a Node.js backend connected to <em>Icarus Verilog</em>. The results are then visualised below.</p>
+      <ul style="margin-top: 0.5rem; color: var(--text-light); list-style: square inside;">
+        <li>Gate‑level modules: vote decoder, ripple adders and comparators.</li>
+        <li>Backed by a Node.js/Express API that generates and runs Verilog testbenches.</li>
+        <li>Interactive frontend with real‑time result visualisation.</li>
+      </ul>
+    </div>
+  </main>
+  <footer>
+    © 2025 Digital Voting Machine Project
+  </footer>
+  <script>
+    const API = "http://localhost:3000";
+    let voteCount = 0;
+    async function sendVote(code) {
+      document.getElementById('status').textContent = 'Submitting vote...';
+      try {
+        const res = await fetch(`${API}/vote`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ vote: code }),
+        });
+        const data = await res.json();
+        if (data.result) {
+          showResults(data.result);
+        } else {
+          voteCount++;
+          document.getElementById('status').textContent = data.message || `Vote ${voteCount}/4 recorded.`;
+        }
+      } catch (err) {
+        document.getElementById('status').textContent = '⚠️ Backend offline or unreachable.';
+      }
+    }
+    function showResults(result) {
+      document.getElementById('status').style.display = 'none';
+      const resDiv = document.getElementById('results');
+      resDiv.style.display = 'block';
+      animateBar('barA', result.countA);
+      animateBar('barB', result.countB);
+      animateBar('barC', result.countC);
+      document.getElementById('winner').textContent = `🏆 Winner: Candidate ${result.winner}`;
+    }
+    function animateBar(id, count) {
+      const bar = document.getElementById(id);
+      const width = count * 25;
+      bar.style.width = width + '%';
+      bar.textContent = `${id.slice(-1)}: ${count}`;
+    }
+  </script>
+</body>
+</html>

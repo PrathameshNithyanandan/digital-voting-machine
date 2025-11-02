@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About | Digital Voting Machine</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #2563eb;
+      --accent: #60a5fa;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-dark: #1e293b;
+      --text-light: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    nav {
+      background: var(--primary);
+      color: #fff;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+    nav h2 {
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+    nav a:hover { color: #bfdbfe; }
+    header {
+      text-align: center;
+      padding: 2rem 1rem 1rem;
+    }
+    header h1 {
+      color: var(--primary);
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    header p {
+      color: var(--text-light);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    /* Diagram section */
+    .diagram-container {
+      display: flex;
+      justify-content: center;
+      margin: 2rem auto;
+      width: 95%;
+      max-width: 1100px;
+    }
+    /* Info panels */
+    .info { width: 95%; max-width: 1100px; margin: 0 auto 2rem; }
+    .info-section {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 1.5rem 2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    .info-section h3 {
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+    .info-section p, .info-section ul {
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+    .info-section ul { list-style: square inside; }
+    footer {
+      background: var(--primary);
+      color: #fff;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.85rem;
+      margin-top: auto;
+    }
+    /* Embedded SVG styling */
+    svg .card-title { font: 700 16px/1 'Inter', sans-serif; fill: #2563eb; }
+    svg .card-body { font: 400 13px/1.4 'Inter', sans-serif; fill: #475569; }
+    svg .card-caption { font: 500 12px/1 'Inter', sans-serif; fill: #334155; }
+    svg .flow-line { stroke: #2563eb; stroke-width: 4; fill: none; }
+    svg .arrowhead { fill: #2563eb; }
+  </style>
+</head>
+<body>
+  <nav>
+    <h2>About the System</h2>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="processing.html">Processing View</a>
+    </div>
+  </nav>
+  <header>
+    <h1>System Architecture Overview</h1>
+    <p>Understanding how our digital voting machine works under the hood helps connect the hardware logic to the software you interact with. The diagram below shows the data flow from the browser to the Verilog simulation and back.</p>
+  </header>
+  <!-- Static diagram showing the processing pipeline -->
+  <div class="diagram-container">
+    <svg viewBox="0 0 1200 300" style="max-width:100%; height:auto;">
+      <!-- Define arrowhead marker -->
+      <defs>
+        <marker id="arrowHead" markerWidth="12" markerHeight="8" refX="10" refY="4" orient="auto">
+          <polygon points="0 0, 10 4, 0 8" class="arrowhead"></polygon>
+        </marker>
+      </defs>
+      <!-- Block: Frontend -->
+      <rect x="30" y="70" width="240" height="160" rx="12" ry="12" fill="#ffffff" stroke="#e5e7eb"></rect>
+      <text x="50" y="100" class="card-title">Frontend (UI)</text>
+      <text class="card-body">
+        <tspan x="50" y="126">Vote buttons collect choices</tspan>
+        <tspan x="50" dy="18">2‑bit codes 01/10/11 sent via API</tspan>
+      </text>
+      <text x="50" y="200" class="card-caption">HTML, CSS, JS</text>
+      <!-- Block: Backend -->
+      <rect x="320" y="70" width="260" height="160" rx="12" ry="12" fill="#ffffff" stroke="#e5e7eb"></rect>
+      <text x="340" y="100" class="card-title">Node.js Backend</text>
+      <text class="card-body">
+        <tspan x="340" y="126">Aggregates four votes and</tspan>
+        <tspan x="340" dy="18">generates a Verilog testbench</tspan>
+        <tspan x="340" dy="18">Runs Icarus Verilog to simulate</tspan>
+      </text>
+      <text x="340" y="200" class="card-caption">Express, Icarus Verilog</text>
+      <!-- Block: Verilog Core -->
+      <rect x="630" y="70" width="260" height="160" rx="12" ry="12" fill="#ffffff" stroke="#e5e7eb"></rect>
+      <text x="650" y="100" class="card-title">Verilog Core</text>
+      <text class="card-body">
+        <tspan x="650" y="126">Decoders convert votes to one‑hot</tspan>
+        <tspan x="650" dy="18">Ripple adders count votes</tspan>
+        <tspan x="650" dy="18">Comparators find the winner</tspan>
+      </text>
+      <text x="650" y="200" class="card-caption">gate‑level logic</text>
+      <!-- Block: Result -->
+      <rect x="930" y="70" width="240" height="160" rx="12" ry="12" fill="#ffffff" stroke="#e5e7eb"></rect>
+      <text x="950" y="100" class="card-title">Result &amp; Output</text>
+      <text class="card-body">
+        <tspan x="950" y="126">Returns total votes for A, B, C</tspan>
+        <tspan x="950" dy="18">Winner encoded as 01/10/11</tspan>
+        <tspan x="950" dy="18">Visualised with bars in the UI</tspan>
+      </text>
+      <text x="950" y="200" class="card-caption">JSON → UI</text>
+      <!-- Flow lines -->
+      <line x1="270" y1="150" x2="320" y2="150" class="flow-line" marker-end="url(#arrowHead)"></line>
+      <line x1="580" y1="150" x2="630" y2="150" class="flow-line" marker-end="url(#arrowHead)"></line>
+      <line x1="890" y1="150" x2="930" y2="150" class="flow-line" marker-end="url(#arrowHead)"></line>
+    </svg>
+  </div>
+  <div class="info">
+    <div class="info-section">
+      <h3>Frontend Interface</h3>
+      <p>The web interface provides an intuitive way to cast votes. Each candidate is represented by a card with a dedicated vote button. Your selections send compact 2‑bit codes (01 for A, 10 for B, 11 for C) to the backend API. Progress and results are displayed in real time using animated bars.</p>
+    </div>
+    <div class="info-section">
+      <h3>Node.js Backend</h3>
+      <p>The backend acts as a bridge between the web and the hardware simulation. It accumulates four votes per round, dynamically writes a Verilog <em>testbench</em>, compiles it with <strong>iverilog</strong>, and runs the simulation with <strong>vvp</strong>. The parsed results (total votes and winner bits) are returned to the UI as JSON.</p>
+    </div>
+    <div class="info-section">
+      <h3>Verilog Hardware Design</h3>
+      <p>At its core, the system models an actual digital circuit using Verilog:</p>
+      <ul>
+        <li><strong>vote_decoder</strong>: Converts each 2‑bit vote into one‑hot signals for candidates A, B and C.</li>
+        <li><strong>ripple_adder</strong>: Sums the one‑hot signals using chains of full adders to count votes.</li>
+        <li><strong>comparator</strong>: Compares the 3‑bit vote totals to determine which candidate has the highest count.</li>
+      </ul>
+      <p>The design runs in a simulator, but because it’s built from basic gates, its behaviour reflects how an actual hardware voting machine would work.</p>
+    </div>
+    <div class="info-section">
+      <h3>Output &amp; Visualisation</h3>
+      <p>After simulation, the backend returns vote totals for each candidate and a 2‑bit code indicating the winner (01 for A, 10 for B, 11 for C, 00 for a tie). The frontend visualises this information with coloured bars and a clear announcement of the winner.</p>
+    </div>
+  </div>
+  <footer>
+    © 2025 Digital Voting Machine | Interactive Verilog Simulation
+  </footer>
+</body>
+</html>
